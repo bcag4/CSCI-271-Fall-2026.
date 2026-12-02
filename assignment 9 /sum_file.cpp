@@ -1,18 +1,17 @@
-#include <fstream> // Lets us read from or write to files
-#include <iostream> // Lets us print text to the screen
-using namespace std; // Saves us from typing std:: before names like cout, cerr, and ifstream
-
-int main() { // Program starts here
-    ifstream inFile("numbers.txt"); // Opens "numbers.txt" for reading
-    if (!inFile.is_open()) { // Checks if the file failed to open (missing or locked)
-        cerr << "Couldn't open numbers.txt" << endl; // Prints an error message to the error screen
-        return 1; // Stops the program early with error code 1
-    } // Ends the if check
-    int num = 0; // Variable to hold one number at a time from the file
-    int sum = 0; // Running total of all numbers, starting at 0
-    while (inFile >> num) { // Reads the next number from the file until no numbers are left
-        sum += num; // Adds the current number into sum
-    } // Ends the while loop
-    cout << "Sum: " << sum << endl; // Prints the final sum on the screen
-    return 0; // Ends the program cleanly with status 0 (no errors)
-} // Ends the main function
+#include <fstream> // read/write files
+#include <iostream> // show text
+using namespace std;
+int main() {
+ifstream inFile("numbers.txt"); // open file
+if (!inFile.is_open()) { // file missing?
+ cerr << "Couldn't open numbers.txt" << endl; // error message
+ return 1; // stop
+} // <--- moved out of the comment to close the 'if' block
+int num = 0; // current number
+int sum = 0; // total (starts at 0)
+while (inFile >> num) { // read each number (20, 40, 50)
+sum += num; // add to total -> 110
+} // <--- moved out of the comment to close the 'while' loop
+ cout << "Sum: " << sum << endl; // show: Sum: 110
+return 0; // done
+} // <--- moved out of the comment to close 'main()'
